@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="브라우저에 일정을 저장하는 간단한 월간 캘린더" />
+    <title>오늘의 달력</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-label="캘린더 소개">
+        <p class="eyebrow">MY LITTLE PLANNER</p>
+        <h1>오늘의<br /><em>달력</em></h1>
+        <p class="intro-copy">하루의 작은 약속을 기록하고<br />나만의 리듬을 만들어 보세요.</p>
+        <div class="quote">“계획은 꿈에 날짜를 붙이는 일이다.”</div>
+      </section>
+
+      <section class="calendar-panel" aria-label="월간 캘린더">
+        <header class="calendar-header">
+          <div>
+            <p id="monthLabel" class="month-label"></p>
+            <p id="scheduleCount" class="schedule-count"></p>
+          </div>
+          <div class="header-actions">
+            <button id="todayButton" class="today-button" type="button">오늘</button>
+            <button id="previousButton" class="icon-button" type="button" aria-label="이전 달">‹</button>
+            <button id="nextButton" class="icon-button" type="button" aria-label="다음 달">›</button>
+          </div>
+        </header>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+
+        <section class="selected-day" aria-live="polite">
+          <div class="selected-title">
+            <p id="selectedDate">날짜를 선택하세요</p>
+            <span id="selectedBadge">일정 0개</span>
+          </div>
+          <ul id="eventList" class="event-list"></ul>
+          <p class="sharing-note">공유 캘린더입니다. 별명과 일정 내용이 모든 이용자에게 보입니다.</p>
+          <form id="eventForm" class="event-form">
+            <label class="sr-only" for="nameInput">작성자 별명</label>
+            <input id="nameInput" maxlength="20" placeholder="내 별명" autocomplete="nickname" required />
+            <label class="sr-only" for="eventInput">새 일정</label>
+            <input id="eventInput" maxlength="40" placeholder="새로운 일정을 입력하세요" autocomplete="off" required />
+            <button type="submit">추가</button>
+          </form>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

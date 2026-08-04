@@ -1,0 +1,35 @@
+:root { --ink:#263239; --muted:#77828b; --paper:#fffdf8; --line:#e9e6df; --coral:#ef7768; --mint:#cbe4da; --sky:#e2edf4; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--ink); background:#f2efe8; font-family:"Gowun Dodum",sans-serif; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.app-shell { min-height:100vh; display:grid; grid-template-columns:minmax(280px,.8fr) minmax(600px,1.4fr); max-width:1280px; margin:auto; background:var(--paper); box-shadow:0 22px 70px #7c746426; }
+.intro { padding:clamp(48px,8vw,112px) clamp(30px,6vw,80px); background:linear-gradient(148deg,#d7eee6 0%,#c9e3dc 58%,#b6d9d3 100%); display:flex; flex-direction:column; }
+.eyebrow { font:700 11px "Plus Jakarta Sans",sans-serif; letter-spacing:.17em; color:#667d7a; margin:0 0 30px; }
+h1 { margin:0; font:800 clamp(50px,6vw,84px)/.98 "Plus Jakarta Sans",sans-serif; letter-spacing:-.075em; }
+h1 em { color:var(--coral); font-style:normal; }
+.intro-copy { margin:38px 0 0; font-size:17px; line-height:1.8; }
+.quote { margin-top:auto; padding-top:72px; font-size:13px; color:#60716f; }
+.calendar-panel { padding:clamp(28px,5vw,64px); }
+.calendar-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:38px; }
+.month-label { margin:0; font:800 clamp(29px,3vw,43px) "Plus Jakarta Sans",sans-serif; letter-spacing:-.06em; }
+.schedule-count { color:var(--muted); font-size:13px; margin:7px 0 0; }
+.header-actions { display:flex; gap:8px; align-items:center; }
+.today-button,.icon-button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; height:38px; }
+.today-button { padding:0 14px; font-size:13px; }
+.icon-button { width:38px; font:500 30px/1 Arial; }
+.today-button:hover,.icon-button:hover { background:var(--mint); border-color:var(--mint); }
+.weekdays,.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); }
+.weekdays { padding-bottom:12px; border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; }
+.weekdays span:first-child { color:var(--coral); }.weekdays span:last-child { color:#6090b4; }
+.calendar-grid { border-left:1px solid var(--line); }
+.day { aspect-ratio:1/1; min-height:75px; position:relative; padding:10px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:transparent; text-align:left; color:var(--ink); }
+.day:hover { background:#faf7f0; }.day.empty { background:#f9f7f2; cursor:default; }.day-number { font:600 13px "Plus Jakarta Sans",sans-serif; }
+.day.sunday .day-number { color:var(--coral); }.day.saturday .day-number { color:#6090b4; }
+.day.today .day-number { display:grid; place-items:center; width:27px; height:27px; margin:-5px; border-radius:50%; background:var(--coral); color:#fff; }
+.day.selected { background:#f1faf6; outline:2px solid var(--mint); outline-offset:-2px; z-index:1; }
+.dots { position:absolute; left:10px; bottom:9px; display:flex; gap:3px; }.dot { width:6px; height:6px; border-radius:50%; background:var(--coral); }.dot:nth-child(2n) { background:#7cb7c8; }.dot:nth-child(3n) { background:#8bba9e; }
+.selected-day { margin-top:34px; padding:20px; border-radius:18px; background:#f7f4ee; }.selected-title { display:flex; justify-content:space-between; align-items:center; gap:12px; }.selected-title p { margin:0; font:700 15px "Plus Jakarta Sans",sans-serif; }.selected-title span { color:#61716d; font-size:12px; }
+.event-list { margin:14px 0; padding:0; list-style:none; }.event-list li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #e9e5dc; font-size:14px; }.event-list li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--coral); flex:none; }.event-list .event-text { margin-right:auto; }.author { display:block; margin-top:3px; color:var(--muted); font-size:11px; }.delete-event { border:0; color:#9c756e; background:transparent; font-size:12px; }.empty-event { color:var(--muted); font-size:13px; }.sharing-note { margin:14px 0 9px; color:#8a7770; font-size:11px; line-height:1.5; }.event-form { display:flex; gap:8px; }.event-form input { width:100%; min-width:0; border:1px solid #dedad1; border-radius:10px; padding:10px 12px; background:#fff; outline-color:#7fb7a8; font-size:13px; }.event-form #nameInput { max-width:110px; }.event-form button { border:0; border-radius:10px; padding:0 15px; background:var(--ink); color:#fff; font-weight:bold; font-size:13px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+@media (max-width:800px) { .app-shell { grid-template-columns:1fr; }.intro { min-height:330px; }.quote { margin-top:35px; padding-top:0; }.calendar-panel { padding:32px 18px; }.day { min-height:56px; }.calendar-header { margin-bottom:25px; } }
